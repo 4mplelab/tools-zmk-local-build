@@ -8,6 +8,8 @@ ifeq ($(WEST),)
   $(error "west is not installed.")
 endif
 
+# 設定リポジトリの Makefile から include される（tools/ はこのファイルの場所）
+TOOLS_DIR := $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST))))
 ROOT_DIR := $(abspath $(CURDIR))
 WEST_WS := $(ROOT_DIR)/_west
 
@@ -18,27 +20,27 @@ PARALLEL ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 2
 
 # studio を含まない全ビルド (並列実行)
 all_p:
-	@FILTER_MODE=exclude_studio bash scripts/build-matrix.sh --parallel=$(PARALLEL)
+	@FILTER_MODE=exclude_studio bash $(TOOLS_DIR)/scripts/build-matrix.sh --parallel=$(PARALLEL)
 
 # studio を含まない全ビルド (逐次実行)
 all:
-	@FILTER_MODE=exclude_studio bash scripts/build-matrix.sh
+	@FILTER_MODE=exclude_studio bash $(TOOLS_DIR)/scripts/build-matrix.sh
 
 
 # studio を含む全ビルド (並列実行)
 all_studio_p:
-	@FILTER_MODE=all bash scripts/build-matrix.sh --parallel=$(PARALLEL)
+	@FILTER_MODE=all bash $(TOOLS_DIR)/scripts/build-matrix.sh --parallel=$(PARALLEL)
 
 # studio を含む全ビルド (逐次実行)
 all_studio:
-	@FILTER_MODE=all bash scripts/build-matrix.sh
+	@FILTER_MODE=all bash $(TOOLS_DIR)/scripts/build-matrix.sh
 
 
 single:
-	@bash scripts/build-single.sh
+	@bash $(TOOLS_DIR)/scripts/build-single.sh
 
 setup-west:
-	@bash .devcontainer/setup-west.sh
+	@bash $(TOOLS_DIR)/setup-west.sh
 
 clean:
 	@echo "🧹 Cleaning firmware_builds/"

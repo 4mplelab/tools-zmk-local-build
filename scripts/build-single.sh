@@ -30,7 +30,7 @@ EXTRA_WEST_ARGS=()
 # CMake 引数（配列で保持）
 CM_ARGS=()
 CM_ARGS+=( -DZMK_CONFIG="${CONFIG_DIR}" )
-CM_ARGS+=( -DZMK_EXTRA_MODULES="${ROOT_DIR}" )
+CM_ARGS+=( -DZMK_EXTRA_MODULES="${EXTRA_MODULES}" )
 
 # SHIELD をメインで正規化し、-D と値を別要素で追加（値にクォートは含めない）
 SHIELDS_LINE="$(echo "${SHIELDS_LINE_RAW}" | tr -s '[:space:]' ' ' | sed 's/^ *//; s/ *$//')"

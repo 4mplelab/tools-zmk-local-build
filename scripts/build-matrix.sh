@@ -54,7 +54,7 @@ build_job() {
 
   # ZMK_CONFIG は常に追加
   CM_ARGS+=( -DZMK_CONFIG="${CONFIG_DIR}" )
-  CM_ARGS+=( -DZMK_EXTRA_MODULES="${ROOT_DIR}" )
+  CM_ARGS+=( -DZMK_EXTRA_MODULES="${EXTRA_MODULES}" )
 
   # SHIELD の値をメインで正規化し、-D と値を「別要素」で追加（値にクォートは含めない）
   local SHIELDS_LINE

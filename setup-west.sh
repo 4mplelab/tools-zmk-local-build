@@ -2,7 +2,8 @@
 set -euo pipefail
 
 # ルートと _west の絶対パス
-ROOT_DIR="/workspaces/zmk-config"
+# 設定リポジトリのルート（このリポジトリは設定リポジトリの tools/ に置く）
+ROOT_DIR="${ROOT_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 WEST_WS="${ROOT_DIR}/_west"
 ORIG_MANIFEST_DIR="${ROOT_DIR}/config"
 ORIG_MANIFEST_FILE="${ORIG_MANIFEST_DIR}/west.yml"
