@@ -45,6 +45,11 @@ build_job() {
   local BUILD_DIR
   BUILD_DIR="$(mktemp -d)"
 
+  # SPDX=1（make licenses）: ビルドに使ったファイルとライセンスを west spdx で書き出す
+  if [ "${SPDX:-}" = 1 ]; then
+    (cd "${WEST_WS}" && west spdx --init -d "${BUILD_DIR}")
+  fi
+
   # west の追加引数
   local EXTRA_WEST_ARGS=()
   [ -n "${SNIPPET}" ] && EXTRA_WEST_ARGS+=( -S "${SNIPPET}" )
@@ -77,6 +82,8 @@ build_job() {
     CM_ARGS+=( -D "SHIELD=${SHIELD_VALUE}" )
   fi
 
+  [ "${SPDX:-}" = 1 ] && CM_ARGS+=( -DCONFIG_BUILD_OUTPUT_META=y )
+
   # 追加 cmake-args（そのまま配列へ）
   if [ -n "${CMAKE_ARGS_CFG_RAW}" ]; then
     local cmargs
@@ -108,6 +115,10 @@ build_job() {
   fi
 
   copy_artifacts "${BUILD_DIR}" "${ARTIFACT_NAME}"
+  if [ "${SPDX:-}" = 1 ]; then
+    (cd "${WEST_WS}" && west spdx -d "${BUILD_DIR}" --analyze-includes --include-sdk)
+    echo "${BUILD_DIR}" >> "${SPDX_DIRS_FILE:?}"
+  fi
   echo "--- Finished build for ${ARTIFACT_NAME_CFG:-$BOARD} (index: ${idx}) ---"
 }
 

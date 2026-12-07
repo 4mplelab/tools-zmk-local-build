@@ -13,6 +13,9 @@ GitHub Actions のビルドには使いません。Actions は ZMK 公式の `bu
 | `scripts/build-matrix.sh` | `build.yaml` の全構成をビルドし、`firmware_builds/` にコピーする |
 | `scripts/build-single.sh` | `build.yaml` から1つ選んでビルドする |
 | `env.local-build.example` | ローカルのモジュールを使うときの設定例 |
+| `scripts/licenses.sh` | `make licenses`：build.yaml の全部のビルドを Zephyr の `west spdx` で調べ、`THIRD-PARTY-LICENSES.txt`（FW に入っているソフトウェアとライセンス）を作る |
+| `scripts/licenses-check.sh` | `THIRD-PARTY-LICENSES.txt` が、いまの `config/west.yml`・`build.yaml` から作ったものか確かめる（Actions で使う） |
+| `scripts/package-release.sh` | リリースの zip（`<製品>-<版>.zip`：版を付けた .uf2、README.txt、THIRD-PARTY-LICENSES.txt）を作る（Actions の release.yml で使う） |
 
 ## 設定リポジトリへの取り込み
 
@@ -70,3 +73,12 @@ devcontainer.json 側の設定:
 ## ライセンス
 
 MIT
+
+## ライセンス一覧（make licenses）
+
+FW を配るときは、FW に入っているソフトウェア（ZMK、Zephyr、各モジュールなど）のライセンス文を一緒に渡します。
+`make licenses` は build.yaml の全部のビルドを `west spdx` 付きでビルドし、実際に FW に使われたファイルから一覧を作ります。
+
+- `config/west.yml` か `build.yaml` を変えたら、`make licenses` で作り直してコミットします。古いままだと Actions のチェックとリリースが止まります。
+- `west spdx` は、west.yml の全部のプロジェクトが `_west/` にあり、`west update` した印（`manifest-rev`）を持つことを求めます。手元のリポジトリを使うときは、そのリポジトリで `git branch manifest-rev` を付けてください。
+- ツールチェーンからつながる C の標準ライブラリ（picolibc）は `west spdx` に出てこないので、そのライセンスを足しています。

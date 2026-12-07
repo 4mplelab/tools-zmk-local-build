@@ -16,7 +16,7 @@ WEST_WS := $(ROOT_DIR)/_west
 # 並列数を環境変数 PARALLEL から取得。未設定の場合はCPUコア数を自動検出。
 PARALLEL ?= $(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 2)
 
-.PHONY: all_p all all_studio_p all_studio setup-west single clean
+.PHONY: all_p all all_studio_p all_studio setup-west single clean licenses
 
 # studio を含まない全ビルド (並列実行)
 all_p:
@@ -38,6 +38,10 @@ all_studio:
 
 single:
 	@bash $(TOOLS_DIR)/scripts/build-single.sh
+
+# build.yaml の全部のビルドを調べ、THIRD-PARTY-LICENSES.txt（FW に入っているソフトウェアとライセンス）を作る
+licenses:
+	@bash $(TOOLS_DIR)/scripts/licenses.sh
 
 setup-west:
 	@bash $(TOOLS_DIR)/setup-west.sh
